@@ -1,7 +1,7 @@
 // Environment variable validation utility
 export function validateEnvironmentVariables() {
   const requiredEnvVars = [
-    'GEMINI_API_KEY',
+    'GROQ_API_KEY',
     'COHERE_API_KEY',
     'PINECONE_API_KEY',
     'PINECONE_ENVIRONMENT'
@@ -23,7 +23,7 @@ export function validateEnvironmentVariables() {
   }
 
   return {
-    GEMINI_API_KEY: process.env.GEMINI_API_KEY!,
+    GROQ_API_KEY: process.env.GROQ_API_KEY!,
     COHERE_API_KEY: process.env.COHERE_API_KEY!,
     PINECONE_API_KEY: process.env.PINECONE_API_KEY!,
     PINECONE_ENVIRONMENT: process.env.PINECONE_ENVIRONMENT!,

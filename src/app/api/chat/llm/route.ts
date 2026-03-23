@@ -26,36 +26,39 @@ export async function POST(request: NextRequest): Promise<NextResponse<ChatRespo
     `;
 
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+      "https://api.groq.com/openai/v1/chat/completions",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-goog-api-key": process.env.GEMINI_API_KEY!
+          "Authorization": `Bearer ${process.env.GROQ_API_KEY}`,
         },
         body: JSON.stringify({
-          contents: [
-            { 
-              role: "user", 
-              parts: [
-                { 
-                  text: `${SYSTEM_PROMPT}\n\nUser query: ${cleanedQuery}`
-                }
-              ]
-            }
+          model: "llama-3.3-70b-versatile",
+          messages: [
+            {
+              role: "system",
+              content: SYSTEM_PROMPT,
+            },
+            {
+              role: "user",
+              content: cleanedQuery,
+            },
           ],
+          temperature: 0.7,
+          max_tokens: 1024,
         }),
       }
     );
 
     if (!response.ok) {
-      throw new Error(`Gemini API error: ${response.status}`);
+      throw new Error(`Groq API error: ${response.status}`);
     }
 
-    const geminiResponse = await response.json();
+    const groqResponse = await response.json();
 
     const answer =
-      geminiResponse.candidates?.[0]?.content?.parts?.[0]?.text ||
+      groqResponse.choices?.[0]?.message?.content ||
       "I couldn't generate a response. Please try again.";
 
     return NextResponse.json({
